@@ -29,7 +29,7 @@ bash:
 	docker exec -it $(APP_CONTAINER) bash
 
 composer:
-	docker exec -it $(APP_CONTAINER) bash composer install --no-dev --optimize-autoloader
+	docker exec -it $(APP_CONTAINER) composer install --no-dev --optimize-autoloader
 
 npm-install:
 	docker exec -it $(APP_CONTAINER) bash -c "apt-get update && apt-get install -y nodejs npm && npm install && npm run build"
@@ -50,7 +50,7 @@ seed-highlight:
 	docker exec -it $(APP_CONTAINER) bash -c "sleep $(WAIT) && php artisan db:seed --class=HighlightPostSeeder"
 
 permissions:
-	docker exec -it $(APP_CONTAINER) bash chmod -R 777 storage bootstrap/cache
+	docker exec -it $(APP_CONTAINER) chmod 	-R 777 storage bootstrap/cache
 
 # ------------------------
 # Full project setup
